@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.py[cod]
+开发/*.jpg
+开发/*.png
+.env
+.env.*
+.DS_Store
+Thumbs.db

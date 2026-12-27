@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><title>最后一班嘉松线</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none}body{margin:0;background:#071114;color:#e6e5d9;font-family:"Microsoft Yahei",sans-serif;overflow:hidden}#view,#grain,#shade,#menu,#play,#overlay,#fade{position:fixed;inset:0;width:100%;height:100%}
+#shade{background:radial-gradient(ellipse,#040a1000 36%,#02070b4a 77%,#010409bb 108%);pointer-events:none}
+#grain{opacity:.085;pointer-events:none;mix-blend-mode:screen}
+#menu{background:linear-gradient(90deg,#030a0fcf,#040d1238 44%,transparent 67%),linear-gradient(0deg,#01080ccf,transparent 34%);display:flex;align-items:center}
+[hidden]{display:none!important}
+#stack{margin-left:8vw;width:36vw;display:flex;flex-direction:column;align-items:flex-start;gap:3.7vh}
+#logo{width:min(36vw,59vh);margin:0 0 0 -1.2vw;filter:drop-shadow(1px 3px 4px #07111166)}
+button{border:0;outline-offset:5px;color:inherit;background:none;cursor:pointer;font:inherit;letter-spacing:.14em;transition:color .2s,background .2s}
+button:hover{color:#ffca87}
+button.primary{display:flex;align-items:center;justify-content:space-between;gap:3em;padding:0 1.3em;height:3.35em;background:#e2dfcc;color:#192326;font-size:clamp(14px,1.18vw,20px);font-weight:bold;letter-spacing:.26em;border-left:4px solid #cd4c37}
+button.primary:hover{background:#fff4d5}
+#buttons{display:flex;gap:1.25em;flex-direction:column;align-items:flex-start}
+#buttons>div{display:flex;gap:1.5em;margin-left:1em;font-size:clamp(13px,1vw,17px)}
+#buttons>div button{padding:0}
+.english{font:12px Consolas,monospace;color:#d7d7c8;letter-spacing:.24em;display:flex;align-items:center;gap:1em}
+.route{width:82px;height:1px;background:#c96148;display:inline-block;position:relative}
+.route:before,.route:after{content:"";position:absolute;background:#d77456;height:6px;width:6px;top:-2.5px;border-radius:50%}.route:after{right:0}
+#base{position:absolute;bottom:4%;left:5%;right:5%;display:flex;justify-content:space-between;font-size:12px;color:#c1c9c6;letter-spacing:.16em;align-items:center}
+#tools{display:flex;gap:18px;align-items:center}#tools button{padding:6px;display:flex;align-items:center;gap:10px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+#fade{background:#020607;opacity:0;transition:opacity .46s;pointer-events:none;z-index:10}
+#err{position:fixed;top:30%;width:100%;text-align:center;z-index:20}
+@media(max-aspect-ratio:1/1){#stack{width:90vw;gap:3vh;align-self:flex-start;margin-top:10vh}#logo{width:62vw}#base{font-size:10px}#tips{max-width:42%}.english{font-size:10px}}
+/*STYLE*/
+</style>
+<canvas id="view"></canvas><div id="shade"></div><div id="grain"></div>
+<div id="menu"><div id="stack">
+<div class="english"><span class="route"></span>LAST BUS &nbsp; / &nbsp; 23:47</div>
+<canvas width="1150" height="690" id="logo"></canvas>
+<div id="buttons"><button class="primary" id="start"><span>开始游戏</span><span>→</span></button>
+<div><button id="reset" hidden>新的旅程</button><button id="help">乘车须知</button><button id="collection">结局记录</button></div></div>
+</div>
+<div id="base"><div id="tips">建议佩戴耳机，留意雨中的脚步声</div><div id="tools">
+<button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></svg><span>声音 开</span></button>
+<button id="full" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 3H3V9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div></div>
+</div>
+<div id="play" hidden></div><div id="overlay" hidden></div><div id="fade"></div>
+<div id="err">正在驶入嘉松路…</div>
+<script>window.onerror=(m)=>{const n=document.getElementById('err');n.hidden=false;n.textContent=String(m).includes("WebGL")?"请用开启图形加速的新版 Edge 或 Chrome 打开游戏。":m}</script><script>/*GAME*/</script></html>
